@@ -1,0 +1,21 @@
+name: CI Smoke
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: self-hosted
+    steps:
+      - name: 环境信息
+        run: |
+          echo "whoami=$(whoami)"
+          echo "hostname=$(hostname)"
+          echo "uname=$(uname -a)"
+          echo "id=$(id)"
+          echo "pwd=$(pwd)"
+          env | sort | sed -E 's/^([A-Za-z0-9_]*(TOKEN|KEY|SECRET|PASSWORD|CREDENTIAL)[A-Za-z0-9_]*)=.*/\1=<set>/I' | head -80
